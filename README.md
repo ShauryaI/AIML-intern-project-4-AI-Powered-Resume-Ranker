@@ -27,7 +27,7 @@ AI-Powered-Resume-Ranker/
 └── deliverables       # Screenshots
 
 ## Deliverables ##
-1. Flask app: This is a Flask app, not deployed on server
+1. Flask app: This is a Flask app, not deployed on server. Run with cmd >>> python app.py
 2. Scoring algorithm: Explained in project report (AI-Powered-Resume-Ranker.pdf)
 3. UI: login.png, signup.png, tracker.png
 4. sample outputs: tracker.png
