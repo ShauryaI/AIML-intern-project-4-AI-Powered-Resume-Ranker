@@ -1,0 +1,12 @@
+streamlit==1.46.1
+pdfplumber==0.11.9
+spacy==3.8.11
+scikit-learn==1.7.1
+pandas==2.3.0
+psycopg2-binary==2.9.11
+sqlalchemy==2.0.41
+flask
+flask-marshmallow==1.3.0
+flask-swagger-ui==5.21.0
+python-dotenv==1.1.1
+flask-login==0.6.3

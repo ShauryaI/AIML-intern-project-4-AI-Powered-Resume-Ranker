@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Ranker</title>
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .card { border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .score-badge { font-weight: bold; color: #0d6efd; }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>🚀 AI-Powered Resume Ranker</h1>
+        <a href="/logout" class="btn btn-outline-danger">Logout ({{ current_user.username }})</a>
+    </div>
+
+    <!-- Upload Section -->
+    <div class="card p-4 mb-5">
+        <form action="/rank" method="POST" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label fw-bold">Step 1: Paste Job Description</label>
+                <textarea name="jd" class="form-control" rows="5" required placeholder="Enter requirements..."></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-bold">Step 2: Upload PDF Resumes</label>
+                <input type="file" name="resumes" class="form-control" multiple accept=".pdf" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Analyze & Rank Candidates</button>
+        </form>
+    </div>
+
+    <!-- Results/History Table -->
+    <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="m-0">📜 Candidate Rankings</h3>
+            <a href="/export" class="btn btn-outline-success btn-sm">Download HR Report (CSV)</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Candidate Name</th>
+                        <th>Contact Info</th>
+                        <th>Matched Skills</th>
+                        <th>Score</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in history %}
+                    <tr>
+                        <td>
+                            <strong>{{ row.candidate_name }}</strong>
+                            <br>
+                            {# Only show the link if filename exists in the database #}
+                            {% if row.filename %}
+                                <a href="{{ url_for('view_resume', filename=row.filename) }}" target="_blank" class="btn btn-link btn-sm p-0">
+                                    View PDF 📄
+                                </a>
+                            {% else %}
+                                <span class="text-muted small">No file attached</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <small class="d-block">{{ row.email }}</small>
+                            <small class="text-muted">{{ row.phone }}</small>
+                        </td>
+                        <td><span class="badge bg-info text-dark">{{ row.matched_skills }}</span></td>
+                        <td class="score-badge">{{ row.score }}%</td>
+                        <td>
+                            <form action="/delete/{{ row.id }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure?')">🗑️</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">No records found. Upload resumes to begin!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>
